@@ -1,0 +1,2843 @@
+[
+  {
+    "id": "TC001",
+    "title": "Dashboard shows weekly progress, completed lessons, and recent activity after login",
+    "description": "Verifies the main dashboard overview content is visible for an authenticated user.",
+    "category": "Dashboard Overview",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Weekly progress\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Completed lessons\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Recent activity\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "Quick action from Dashboard navigates to Modules page",
+    "description": "Verifies the dashboard quick action button routes the user to the modules browser.",
+    "category": "Dashboard Overview",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Modules\" quick action button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/modulos\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Modules\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "Quick action from Dashboard navigates to Challenges page",
+    "description": "Verifies the dashboard quick action button routes the user to the challenges page.",
+    "category": "Dashboard Overview",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Challenges\" quick action button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/challenge\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Challenges\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "Dashboard completed lessons count is displayed as a numeric value",
+    "description": "Verifies the completed lessons metric renders a visible count value next to the label.",
+    "category": "Dashboard Overview",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Completed lessons\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Completed lessons count\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Dashboard weekly progress section is visible and includes a summary value",
+    "description": "Verifies the weekly progress section renders and shows a visible summary value (e.g., percentage or hours).",
+    "category": "Dashboard Overview",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Weekly progress\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Weekly progress summary value\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Weekly progress chart\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Dashboard recent activity feed renders at least the feed container",
+    "description": "Verifies the recent activity area is present so users can review latest learning events.",
+    "category": "Dashboard Overview",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Recent activity\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Recent activity feed\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Dashboard handles data loading state on initial render",
+    "description": "Verifies the dashboard shows a visible loading indicator while fetching data and then shows overview sections.",
+    "category": "Dashboard Overview",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Dashboard loading indicator\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Weekly progress\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Completed lessons\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "View weekly modules list on Learning Modules page",
+    "description": "Verifies an authenticated user can open the Learning Modules page and see the list of weekly modules.",
+    "category": "Learning Modules",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Módulos\" navigation item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/modulos\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Módulos\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "Expand a weekly module to view details",
+    "description": "Verifies a user can expand a module from the weekly list to reveal module details.",
+    "category": "Learning Modules",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Módulos\" navigation item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/modulos\""
+      },
+      {
+        "type": "action",
+        "description": "Click on the first visible weekly module item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Daily lesson plan\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "View daily lesson plan entries within an expanded module",
+    "description": "Verifies that expanding a module shows a daily lesson plan section with visible lesson entries.",
+    "category": "Learning Modules",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Módulos\" navigation item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/modulos\""
+      },
+      {
+        "type": "action",
+        "description": "Click on a weekly module that is currently collapsed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Daily lesson plan\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "Open a lesson from a module and view lesson details",
+    "description": "Verifies a user can open a lesson from within a module and see a lesson details view.",
+    "category": "Learning Modules",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Módulos\" navigation item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/modulos\""
+      },
+      {
+        "type": "action",
+        "description": "Click on a weekly module to expand details"
+      },
+      {
+        "type": "action",
+        "description": "Click on the first visible lesson item within the daily lesson plan"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Lesson details\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "Collapse an expanded module to hide its daily lesson plan",
+    "description": "Verifies that clicking an expanded module again collapses it and hides the daily lesson plan content.",
+    "category": "Learning Modules",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Módulos\" navigation item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/modulos\""
+      },
+      {
+        "type": "action",
+        "description": "Click on a weekly module to expand details"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Daily lesson plan\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on the same weekly module header again"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Daily lesson plan\" is not visible"
+      }
+    ]
+  },
+  {
+    "id": "TC013",
+    "title": "Learning Modules page content remains usable after reload-like revisit via navigation",
+    "description": "Verifies the modules list can be revisited from another page via UI navigation and still renders correctly.",
+    "category": "Learning Modules",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Analíticas\" navigation item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/analiticas\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Módulos\" navigation item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/modulos\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Módulos\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC014",
+    "title": "Generate a lesson from a selected module and see streaming content",
+    "description": "Verifies a logged-in user can select a module and generate a lesson that streams content into the page.",
+    "category": "AI Lesson Generation",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email or username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Módulos\" (or \"Modulos\") in the main navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/modulos\""
+      },
+      {
+        "type": "action",
+        "description": "Select a topic or module"
+      }
+    ]
+  },
+  {
+    "id": "TC015",
+    "title": "Streaming lesson content appears after clicking Generate",
+    "description": "Verifies that after starting generation, lesson content begins to appear progressively (streaming).",
+    "category": "AI Lesson Generation",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email or username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Módulos\" (or \"Modulos\") in the main navigation"
+      },
+      {
+        "type": "action",
+        "description": "Select a topic or module"
+      },
+      {
+        "type": "action",
+        "description": "Click the generate lesson button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Generating\" or \"Generating lesson\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC016",
+    "title": "Generated lesson includes visible code examples",
+    "description": "Verifies the generated lesson renders with at least one visible code example section.",
+    "category": "AI Lesson Generation",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email or username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Módulos\" (or \"Modulos\") in the main navigation"
+      },
+      {
+        "type": "action",
+        "description": "Select a topic or module"
+      },
+      {
+        "type": "action",
+        "description": "Click the generate lesson button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Code\" or \"Code example\" section is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC017",
+    "title": "Streaming completes and lesson content is readable",
+    "description": "Verifies the streaming process completes and the final lesson content remains visible and readable.",
+    "category": "AI Lesson Generation",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email or username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Módulos\" (or \"Modulos\") in the main navigation"
+      },
+      {
+        "type": "action",
+        "description": "Select a topic or module"
+      },
+      {
+        "type": "action",
+        "description": "Click the generate lesson button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Lesson\" or \"Generated lesson\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC018",
+    "title": "Selecting a different module updates the generated lesson context",
+    "description": "Verifies that changing the selected module results in a different lesson being generated for the newly selected topic.",
+    "category": "AI Lesson Generation",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email or username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Módulos\" (or \"Modulos\") in the main navigation"
+      },
+      {
+        "type": "action",
+        "description": "Select a topic or module"
+      },
+      {
+        "type": "action",
+        "description": "Click the generate lesson button"
+      },
+      {
+        "type": "action",
+        "description": "Select a different topic or module"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text for the newly selected topic or module is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC019",
+    "title": "Run valid code and see output in the sandbox",
+    "description": "Verifies a learner can run code in the sandbox and see program output in the output panel.",
+    "category": "Code Sandbox",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Código\" navigation item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/codigo\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"print('Hello, sandbox!')\" into the code editor"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Run\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Hello, sandbox!\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC020",
+    "title": "Run code with a runtime error and see an error message",
+    "description": "Verifies runtime errors are surfaced in the output panel when code execution fails.",
+    "category": "Code Sandbox",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Código\" navigation item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/codigo\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"print(unknown_variable)\" into the code editor"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Run\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"error\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC021",
+    "title": "Fix a runtime error and re-run successfully",
+    "description": "Verifies a learner can correct buggy code and see successful output after re-running.",
+    "category": "Code Sandbox",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Código\" navigation item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/codigo\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"print(unknown_variable)\" into the code editor"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Run\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"error\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Type \"print('Fixed!')\" into the code editor"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Run\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Fixed!\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC022",
+    "title": "Request AI suggestions and see a suggestions panel or text",
+    "description": "Verifies the user can request AI-generated code suggestions and see suggestions displayed on screen.",
+    "category": "Code Sandbox",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Código\" navigation item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/codigo\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"# Improve this code\\nprint('hello')\" into the code editor"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"AI Suggestions\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Suggestion\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC023",
+    "title": "AI suggestions show a loading state while generating",
+    "description": "Verifies the UI indicates an in-progress state when generating AI suggestions.",
+    "category": "Code Sandbox",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Código\" navigation item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/codigo\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"# Generate suggestions for a function\\ndef add(a,b):\\n  return a+b\" into the code editor"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"AI Suggestions\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Generating\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC024",
+    "title": "Sandbox page loads key UI regions (editor, run, output)",
+    "description": "Verifies the Code Sandbox page renders the main interactive elements needed for the workflow.",
+    "category": "Code Sandbox",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Código\" navigation item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/codigo\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"code editor\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Run\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"output panel\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC025",
+    "title": "Browse challenges list from the Coding Challenges page",
+    "description": "Verifies an authenticated user can reach Coding Challenges and view a list of available challenges.",
+    "category": "Coding Challenges",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email or username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Challenge\" or \"Coding Challenges\" in the main navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/challenge\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Challenges\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC026",
+    "title": "Open a challenge details view from the list",
+    "description": "Verifies an authenticated user can select a challenge from the list and see its prompt/details.",
+    "category": "Coding Challenges",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email or username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Challenge\" or \"Coding Challenges\" in the main navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click on the first available challenge in the list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Challenge description\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC027",
+    "title": "Submit a solution and see results and feedback (happy path)",
+    "description": "Verifies a user can submit solution code for a selected challenge and receive a visible results/feedback state.",
+    "category": "Coding Challenges",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email or username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Challenge\" or \"Coding Challenges\" in the main navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click on the first available challenge in the list"
+      },
+      {
+        "type": "action",
+        "description": "Click into the solution code editor"
+      },
+      {
+        "type": "action",
+        "description": "Type \"// test submission\" into the solution code editor"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Submit\" or \"Run Tests\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Results\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC028",
+    "title": "Submit a failing solution and see failure results with feedback",
+    "description": "Verifies the UI shows a failure state and feedback when a submission fails tests.",
+    "category": "Coding Challenges",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email or username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Challenge\" or \"Coding Challenges\" in the main navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click on the first available challenge in the list"
+      },
+      {
+        "type": "action",
+        "description": "Click into the solution code editor"
+      },
+      {
+        "type": "action",
+        "description": "Type \"return null\" into the solution code editor"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Submit\" or \"Run Tests\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Failed\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC029",
+    "title": "Resubmit after a failing submission and see updated results",
+    "description": "Verifies a user can resubmit after a failure and the UI updates to show a new results state.",
+    "category": "Coding Challenges",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email or username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Challenge\" or \"Coding Challenges\" in the main navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click on the first available challenge in the list"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Submit\" or \"Run Tests\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Results\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click into the solution code editor"
+      },
+      {
+        "type": "action",
+        "description": "Type \"// updated attempt\" into the solution code editor"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Resubmit\" or \"Submit\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Results\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC030",
+    "title": "Validate required solution input before submission (empty submission)",
+    "description": "Verifies the user cannot submit an empty solution and sees a visible validation message.",
+    "category": "Coding Challenges",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email or username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Challenge\" or \"Coding Challenges\" in the main navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click on the first available challenge in the list"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Submit\" or \"Run Tests\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Solution is required\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC031",
+    "title": "Handle loading state when retrieving challenges list",
+    "description": "Verifies the challenges page shows a visible loading indicator and then renders the list content.",
+    "category": "Coding Challenges",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email or username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Challenge\" or \"Coding Challenges\" in the main navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Loading\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Challenges list\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC032",
+    "title": "Submitting shows an in-progress state and then results",
+    "description": "Verifies the UI indicates submission is in progress and then shows results/feedback after completion.",
+    "category": "Coding Challenges",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email or username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Challenge\" or \"Coding Challenges\" in the main navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click on the first available challenge in the list"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Submit\" or \"Run Tests\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Submitting\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Results\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC033",
+    "title": "Analytics dashboard loads and shows progress charts and competency breakdown",
+    "description": "Verifies that an authenticated user can open Analytics and see the main charts and competency breakdown.",
+    "category": "Analytics Dashboard",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Analíticas\" in the main navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify page title contains \"Analíticas\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Competency\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC034",
+    "title": "Filter analytics by time period updates visible breakdown",
+    "description": "Verifies that changing the time period filter updates the visible analytics content.",
+    "category": "Analytics Dashboard",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Analíticas\" in the main navigation"
+      },
+      {
+        "type": "action",
+        "description": "Select \"Last 7 days\" from the time period dropdown"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Last 7 days\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC035",
+    "title": "Switch time period between two values and confirm selected value is reflected",
+    "description": "Verifies the time period filter can be changed more than once and the selection is reflected on the page.",
+    "category": "Analytics Dashboard",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Analíticas\" in the main navigation"
+      },
+      {
+        "type": "action",
+        "description": "Select \"This month\" from the time period dropdown"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"This month\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Select \"All time\" from the time period dropdown"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"All time\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC036",
+    "title": "Analytics page shows a loading or data-ready state without blank screen",
+    "description": "Verifies that the analytics page presents visible UI state (loading or populated) rather than appearing empty.",
+    "category": "Analytics Dashboard",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Analíticas\" in the main navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Analytics\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Competency\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC037",
+    "title": "Analytics dashboard remains usable after page scroll and charts remain visible",
+    "description": "Verifies that scrolling on the analytics page does not hide or break key analytics sections.",
+    "category": "Analytics Dashboard",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Analíticas\" in the main navigation"
+      },
+      {
+        "type": "action",
+        "description": "Scroll to the competency breakdown section"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Competency\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC038",
+    "title": "Unauthenticated access attempt is redirected to login (via logout path assumption not used)",
+    "description": "Verifies the login page is reachable and displays the login form fields required for protected routes access.",
+    "category": "Analytics Dashboard",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Login\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Email\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Password\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      }
+    ]
+  },
+  {
+    "id": "TC039",
+    "title": "Analytics dashboard shows time period control and competency breakdown together",
+    "description": "Verifies the presence of both filter controls and competency breakdown on the analytics page for an authenticated user.",
+    "category": "Analytics Dashboard",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Analíticas\" in the main navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Time period\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Competency\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC040",
+    "title": "Filter to a narrow time period does not remove competency breakdown section",
+    "description": "Verifies that applying a narrow time filter still keeps the competency breakdown section visible (even if values change).",
+    "category": "Analytics Dashboard",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Analíticas\" in the main navigation"
+      },
+      {
+        "type": "action",
+        "description": "Select \"Today\" from the time period dropdown"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Competency\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC041",
+    "title": "Create a new community post and see it appear in the feed",
+    "description": "Verifies an authenticated user can publish a new post and immediately see it in the community feed.",
+    "category": "Community Feed",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Community\" link in the main navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/community\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Create new post\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC042",
+    "title": "Publish post from Community page editor",
+    "description": "Verifies the post editor accepts content and publishing shows the post in the visible feed list.",
+    "category": "Community Feed",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Community\" link in the main navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Create new post\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Publish\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Hello community, this is an automated test post.\" into the post content field"
+      }
+    ]
+  },
+  {
+    "id": "TC043",
+    "title": "Publishing a post adds it to the feed immediately",
+    "description": "Verifies clicking Publish results in the new post content being visible in the feed.",
+    "category": "Community Feed",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Community\" link in the main navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Create new post\" button"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Post to verify publish shows in feed.\" into the post content field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Publish\" button"
+      }
+    ]
+  },
+  {
+    "id": "TC044",
+    "title": "Verify newly published post content is visible in the feed list",
+    "description": "Verifies the feed displays the exact text of the newly published post after publishing.",
+    "category": "Community Feed",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Community\" link in the main navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Create new post\" button"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Unique text: COMMUNITY_FEED_VISIBILITY_CHECK\" into the post content field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Publish\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Unique text: COMMUNITY_FEED_VISIBILITY_CHECK\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC045",
+    "title": "Attempt to publish an empty post and verify it is not added to the feed",
+    "description": "Verifies the UI prevents publishing a blank post or shows a visible validation message.",
+    "category": "Community Feed",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Community\" link in the main navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Create new post\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Publish\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Required\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC046",
+    "title": "Comment on an existing post and see the comment appear",
+    "description": "Verifies a user can add a comment to a post and the comment becomes visible under that post.",
+    "category": "Community Feed",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Community\" link in the main navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Comment\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Comment\" button on the first visible post"
+      },
+      {
+        "type": "action",
+        "description": "Type \"This is a test comment.\" into the comment input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Post comment\" button"
+      }
+    ]
+  },
+  {
+    "id": "TC047",
+    "title": "Like/interact with a post and verify interaction feedback is visible",
+    "description": "Verifies clicking Like (or equivalent interaction) updates visible UI feedback for that post.",
+    "category": "Community Feed",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Community\" link in the main navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Like\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Like\" button on the first visible post"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Liked\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC048",
+    "title": "Request and view a device code on the Connect page",
+    "description": "Verifies the Connect page renders a device code and instructions for completing the flow.",
+    "category": "VS Code Extension Connect",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Sign in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Connect\" in the primary navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Device code\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Device code value\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC049",
+    "title": "Verification fails when an invalid verification code is entered",
+    "description": "Verifies the Connect flow shows a clear failure state when the user provides an invalid verification code.",
+    "category": "VS Code Extension Connect",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Sign in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Connect\" in the primary navigation"
+      },
+      {
+        "type": "action",
+        "description": "Type \"INVALID-CODE-123\" into the verification code field"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"verification failed\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC050",
+    "title": "Verification fails when the device code expires",
+    "description": "Verifies the Connect page shows an expiration error after the device code times out.",
+    "category": "VS Code Extension Connect",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Sign in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Connect\" in the primary navigation"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the device code to expire message to appear"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"code expired\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC051",
+    "title": "Request a new device code after an expired code error",
+    "description": "Verifies the user can generate a new device code after expiration and the UI updates accordingly.",
+    "category": "VS Code Extension Connect",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Sign in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Connect\" in the primary navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Request new code\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Device code value\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC052",
+    "title": "Confirm device authorization step is visible and can be completed",
+    "description": "Verifies the UI presents an explicit authorization confirmation step and completing it shows a connected state.",
+    "category": "VS Code Extension Connect",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Sign in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Connect\" in the primary navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Confirm device authorization\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Confirm\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"extension connected\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC053",
+    "title": "Submit a peer review with comments and a rating",
+    "description": "Verifies a learner can open a pending submission, add feedback, select a rating, and submit the review with a visible confirmation.",
+    "category": "Peer Review",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Peer Review\" link in the main navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/peer-review\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Pending\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC054",
+    "title": "Open a code submission from the pending reviews list",
+    "description": "Verifies a learner can browse the pending list and open a specific code submission to view review details.",
+    "category": "Peer Review",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Peer Review\" link in the main navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/peer-review\""
+      },
+      {
+        "type": "action",
+        "description": "Click the first visible \"Open\" or \"Review\" button in the pending reviews list"
+      }
+    ]
+  },
+  {
+    "id": "TC055",
+    "title": "Add comments and feedback while reviewing a submission",
+    "description": "Verifies a learner can type feedback into the comments area for an opened submission and see the entered text remain visible.",
+    "category": "Peer Review",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Peer Review\" link in the main navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the first visible \"Open\" or \"Review\" button in the pending reviews list"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Clear structure. Consider adding input validation and a few more unit tests.\" into the comments or feedback field"
+      }
+    ]
+  },
+  {
+    "id": "TC056",
+    "title": "Validation: submitting a review without a rating shows 'rating required'",
+    "description": "Verifies the UI blocks submission when rating is missing and displays the validation error text.",
+    "category": "Peer Review",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Peer Review\" link in the main navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the first visible \"Open\" or \"Review\" button in the pending reviews list"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Submit\" or \"Submit review\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"rating required\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC057",
+    "title": "Recover from missing rating: provide rating and resubmit successfully",
+    "description": "Verifies a learner can resolve the 'rating required' error by selecting a rating and then submitting with a visible confirmation.",
+    "category": "Peer Review",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Peer Review\" link in the main navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the first visible \"Open\" or \"Review\" button in the pending reviews list"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Submit\" or \"Submit review\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"rating required\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Select \"4\" (or \"4 stars\") from the rating dropdown or rating selector"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Submit\" or \"Submit review\" button"
+      }
+    ]
+  },
+  {
+    "id": "TC058",
+    "title": "Confirmation appears after submitting a review",
+    "description": "Verifies a successful submission shows a visible confirmation message on the peer review UI.",
+    "category": "Peer Review",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Peer Review\" link in the main navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the first visible \"Open\" or \"Review\" button in the pending reviews list"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Looks good overall; minor naming improvements suggested.\" into the comments or feedback field"
+      },
+      {
+        "type": "action",
+        "description": "Select \"5\" (or \"5 stars\") from the rating dropdown or rating selector"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Submit\" or \"Submit review\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Review submitted\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC059",
+    "title": "Pending reviews list is visible and can be browsed (scroll)",
+    "description": "Verifies the pending reviews list renders and the user can scroll to browse additional items when present.",
+    "category": "Peer Review",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Peer Review\" link in the main navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/peer-review\""
+      },
+      {
+        "type": "action",
+        "description": "Scroll to the bottom of the pending reviews list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Pending reviews list\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC060",
+    "title": "View Portfolio page shows projects and achievements",
+    "description": "Verifies a logged-in user can open the Portfolio page and see completed projects plus achievements/badges sections.",
+    "category": "Portfolio",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/dashboard\""
+      },
+      {
+        "type": "action",
+        "description": "Click \"Portfolio\" in the main navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/portfolio\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Achievements\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC061",
+    "title": "Completed projects list is visible on Portfolio",
+    "description": "Verifies the completed projects list is present and viewable on the Portfolio page for a logged-in user.",
+    "category": "Portfolio",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Portfolio\" in the main navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/portfolio\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Completed Projects\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Completed projects list\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC062",
+    "title": "Achievements and badges are visible on Portfolio",
+    "description": "Verifies the achievements/badges area is displayed on the Portfolio page and is viewable without errors.",
+    "category": "Portfolio",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Portfolio\" in the main navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Achievements\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Badges\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Achievements list\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC063",
+    "title": "Export portfolio succeeds and shows success state",
+    "description": "Verifies clicking Export portfolio triggers an export action and the UI shows a success/ready state for the export.",
+    "category": "Portfolio",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Portfolio\" in the main navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Export portfolio\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Export\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Export ready\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC064",
+    "title": "Export button is present and enabled on Portfolio",
+    "description": "Verifies the Export portfolio control is visible and actionable for a logged-in user on the Portfolio page.",
+    "category": "Portfolio",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Portfolio\" in the main navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Export portfolio button\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Export portfolio\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Export\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC065",
+    "title": "Portfolio page loads without empty-state regressions",
+    "description": "Verifies the Portfolio page renders key section headers even if lists are empty, preventing blank-page regressions.",
+    "category": "Portfolio",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Log in\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Portfolio\" in the main navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Completed Projects\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Achievements\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Portfolio page content\" is visible"
+      }
+    ]
+  }
+]

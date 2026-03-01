@@ -1,10 +1,10 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 
-export default function CookieBanner() {
-    const [show, setShow] = useState(false);
+export function CookieBanner() {
+    const [show, setShow] = useState<boolean>(false);
 
     useEffect(() => {
         // Check if user has already consented
@@ -22,10 +22,7 @@ export default function CookieBanner() {
     if (!show) return null;
 
     return (
-        <aside
-            className="fixed bottom-0 left-0 right-0 bg-gray-900 border-t border-gray-800 p-4 shadow-2xl z-50"
-            aria-label="Aviso de uso de cookies"
-        >
+        <div className="fixed bottom-0 left-0 right-0 bg-gray-900 border-t border-gray-800 p-4 shadow-2xl z-50">
             <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div className="text-gray-300 text-sm">
                     <p>
@@ -40,12 +37,13 @@ export default function CookieBanner() {
                     <button
                         onClick={accept}
                         className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium rounded-md transition-colors"
-                        aria-label="Aceptar cookies"
                     >
                         Aceptar
                     </button>
                 </div>
             </div>
-        </aside>
+        </div>
     );
 }
+
+export default CookieBanner;

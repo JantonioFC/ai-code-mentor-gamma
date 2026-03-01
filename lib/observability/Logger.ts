@@ -14,10 +14,11 @@ let path: typeof pathType | null = null;
 
 if (typeof window === 'undefined') {
     try {
-        fs = require('fs');
-        path = require('path');
+        // Use eval('require') to completely bypass Webpack static analysis
+        const req = eval('require');
+        fs = req('fs');
+        path = req('path');
     } catch (e) {
-        // Fallback for edge runtime or weird envs
         console.warn('[Logger] Failed to require fs/path', e);
     }
 }
@@ -65,14 +66,14 @@ class Logger {
         if (typeof window === 'undefined') {
             try {
                 // Safely access process.cwd() bypassing static analysis
-                const globalProc = (globalThis as unknown as { process: { cwd: () => string } }).process;
+                const globalProc = typeof process !== 'undefined' ? process : (globalThis as any).process;
                 this.rootPath = (globalProc && typeof globalProc.cwd === 'function') ? globalProc.cwd() : '/';
                 this.logDir = path && path.join ? path.join(this.rootPath, 'logs') : '/logs';
                 this.ensureLogDir();
                 this.cleanOldLogs().catch(e => console.error('[Logger] Auto cleanup failed:', e));
             } catch (e: unknown) {
                 const message = e instanceof Error ? e.message : String(e);
-                console.warn('[Logger] Could not initialize log directory (possibly non-Node environment):', message);
+                console.warn('[Logger] Could not initialize log directory:', message);
             }
         }
     }

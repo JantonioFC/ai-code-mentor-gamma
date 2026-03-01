@@ -1,0 +1,189 @@
+version: "2"
+type: backend
+tech_stack:
+  - TypeScript
+  - Next.js 15.4 (App Router API Routes)
+  - SQLite (better-sqlite3)
+  - JWT + bcryptjs authentication
+  - Google Gemini AI SDK
+routes:
+  - method: POST
+    path: /api/auth/login
+    auth_required: false
+    description: User login with email and password, returns JWT token
+    params:
+      body:
+        email: string
+        password: string
+    response: "{ token, user: { id, name, email } }"
+  - method: POST
+    path: /api/auth/logout
+    auth_required: true
+    description: User logout, clears session cookie
+  - method: GET
+    path: /api/auth/user
+    auth_required: true
+    description: Get current authenticated user info
+  - method: POST
+    path: /api/auth/refresh
+    auth_required: true
+    description: Refresh JWT token
+  - method: POST
+    path: /api/auth/device/code
+    auth_required: true
+    description: Generate device code for VS Code extension auth
+  - method: POST
+    path: /api/auth/device/verify
+    auth_required: true
+    description: Verify device code
+  - method: POST
+    path: /api/auth/device/token
+    auth_required: false
+    description: Exchange device code for token
+  - method: GET
+    path: /api/dashboard
+    auth_required: true
+    description: Get dashboard data with weekly progress and stats
+  - method: GET
+    path: /api/get-modules
+    auth_required: false
+    description: Get all learning modules
+  - method: GET
+    path: /api/modules/:moduleId
+    auth_required: false
+    description: Get specific module details by ID
+  - method: GET
+    path: /api/lessons/get
+    auth_required: true
+    description: Get lessons list
+  - method: POST
+    path: /api/generate-lesson
+    auth_required: true
+    description: Generate AI-powered lesson
+  - method: POST
+    path: /api/auto-save
+    auth_required: true
+    description: Auto-save user progress
+  - method: GET
+    path: /api/exercises
+    auth_required: true
+    description: Get coding exercises
+  - method: POST
+    path: /api/sandbox/generate
+    auth_required: true
+    description: Generate sandbox code
+  - method: GET
+    path: /api/competencies
+    auth_required: true
+    description: Get user competencies
+  - method: GET
+    path: /api/progress/summary
+    auth_required: true
+    description: Get progress summary
+  - method: POST
+    path: /api/progress/update
+    auth_required: true
+    description: Update user progress
+  - method: POST
+    path: /api/usage/record
+    auth_required: true
+    description: Record usage metrics
+  - method: POST
+    path: /api/curriculum/process
+    auth_required: true
+    description: Process curriculum data
+  - method: DELETE
+    path: /api/curriculum/delete
+    auth_required: true
+    description: Delete curriculum data
+  - method: GET
+    path: /api/export/portfolio
+    auth_required: true
+    description: Export user portfolio
+  - method: GET
+    path: /api/export/system
+    auth_required: true
+    description: Export system data
+  - method: GET
+    path: /api/system/health
+    auth_required: false
+    description: System health check
+  - method: POST
+    path: /api/system/clear-cache
+    auth_required: true
+    description: Clear system cache
+  - method: POST
+    path: /api/system/reset
+    auth_required: true
+    description: Reset system state
+  - method: GET
+    path: /api/v2/health
+    auth_required: false
+    description: V2 health check endpoint
+  - method: POST
+    path: /api/v2/analyze
+    auth_required: true
+    description: V2 code analysis
+  - method: POST
+    path: /api/v2/backup
+    auth_required: true
+    description: V2 backup creation
+  - method: POST
+    path: /api/ext/analyze
+    auth_required: true
+    description: External extension code analysis
+  - method: GET
+    path: /api/logs/performance
+    auth_required: true
+    description: Get performance logs
+  - method: GET
+    path: /api/v1/lessons/:weekId
+    auth_required: true
+    description: Get lessons for specific week
+  - method: POST
+    path: /api/v1/lessons/feedback
+    auth_required: true
+    description: Submit lesson feedback with rating
+    params:
+      body:
+        lessonId: string
+        rating: number
+        wasHelpful: boolean
+        difficulty: string
+        comment: string
+  - method: POST
+    path: /api/v1/lessons/generate
+    auth_required: true
+    description: V1 generate lesson via controller
+  - method: POST
+    path: /api/v1/lessons/stream
+    auth_required: false
+    description: Stream AI-generated lesson content (SSE)
+  - method: GET
+    path: /api/v1/export/markdown
+    auth_required: true
+    description: Export review as markdown file
+  - method: GET
+    path: /api/v1/multimodal/capabilities
+    auth_required: false
+    description: Get multimodal service capabilities
+  - method: POST
+    path: /api/v1/multimodal/diagram
+    auth_required: false
+    description: Generate diagram for concept
+    params:
+      body:
+        concept: string
+        type: string
+  - method: POST
+    path: /api/v1/achievements/check
+    auth_required: true
+    description: Check and award new achievements
+  - method: GET
+    path: /api/v1/achievements
+    auth_required: true
+    description: Get user achievements list
+known_limitations:
+  - issue: Some API routes use Pages Router adapter pattern
+    location: app/api/v1/lessons/generate/route.ts
+    impact: Uses NextApiRequest wrapper for controller compatibility

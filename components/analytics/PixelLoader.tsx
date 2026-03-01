@@ -1,8 +1,10 @@
-import React from 'react'
-import Script from 'next/script'
+'use client';
 
-const PIXEL_ID = process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID
+import React from 'react';
+import Script from 'next/script';
+
+const PIXEL_ID = process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID;
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 
 export const PixelLoader: React.FC = () => {
     return (
@@ -48,5 +50,7 @@ export const PixelLoader: React.FC = () => {
                 </Script>
             )}
         </>
-    )
-}
+    );
+};
+
+export default PixelLoader;

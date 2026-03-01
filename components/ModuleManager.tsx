@@ -5,21 +5,13 @@ import { useCurriculumSource } from '../hooks/modules/useCurriculumSource';
 import { useLessonSelection } from '../hooks/modules/useLessonSelection';
 import { useCacheControl } from '../hooks/modules/useCacheControl';
 
-interface CurriculumLessonInfo {
-  title: string;
-  topics: string[];
-  difficulty: string;
-  estimated_time: string;
-  source_url: string;
+export interface ModuleManagerProps {
+  [key: string]: any;
 }
 
-type Curriculum = Record<string, Record<string, Record<string, CurriculumLessonInfo>>>;
-
-export default function ModuleManager() {
+export default function ModuleManager(props: ModuleManagerProps) {
   // 1. Hooks de Datos y Lógica
-  const curriculum = useCurriculumSource().curriculum as Curriculum;
-  const sourceError = useCurriculumSource().error;
-
+  const { curriculum, error: sourceError } = useCurriculumSource();
   const {
     selectedLanguage, selectedCategory, selectedLesson,
     setLanguage, setCategory, setLesson, resetSelection: resetLocalSelection,
@@ -41,9 +33,7 @@ export default function ModuleManager() {
   } = useLessonContext();
 
   const handleLessonSelection = async () => {
-    if (selectedLanguage && selectedCategory && selectedLesson) {
-      await generateLesson(selectedLanguage, selectedCategory, selectedLesson);
-    }
+    await generateLesson(selectedLanguage, selectedCategory, selectedLesson);
   };
 
   const handleReset = () => {
@@ -51,9 +41,7 @@ export default function ModuleManager() {
     resetLocalSelection();
   };
 
-  const finalError = (sourceError as unknown as string) || ctxError;
-
-
+  const finalError = sourceError || ctxError;
 
   return (
     <div className="max-w-6xl mx-auto p-6 bg-white rounded-lg shadow-lg">
@@ -127,7 +115,7 @@ export default function ModuleManager() {
               1. Selecciona el Lenguaje de Programación
             </label>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              {Object.keys(curriculum).map((language) => (
+              {Object.keys(curriculum || {}).map((language) => (
                 <button
                   key={language}
                   onClick={() => setLanguage(language)}
@@ -157,7 +145,7 @@ export default function ModuleManager() {
                 2. Selecciona la Categoría
               </label>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {availableCategories.map((category) => (
+                {availableCategories.map((category: string) => (
                   <button
                     key={category}
                     onClick={() => setCategory(category)}
@@ -170,7 +158,7 @@ export default function ModuleManager() {
                       📖 {category.replace(/([A-Z])/g, ' $1')}
                     </div>
                     <div className="text-xs text-gray-500 mt-1">
-                      {curriculum[selectedLanguage][category] ? Object.keys(curriculum[selectedLanguage][category]).length : 0} lecciones
+                      {curriculum[selectedLanguage]?.[category] ? Object.keys(curriculum[selectedLanguage][category]).length : 0} lecciones
                     </div>
                   </button>
                 ))}
@@ -185,7 +173,7 @@ export default function ModuleManager() {
                 3. Selecciona la Lección Específica
               </label>
               <div className="grid grid-cols-1 gap-3">
-                {availableLessons.map((lesson) => {
+                {availableLessons.map((lesson: string) => {
                   const lessonInfo = curriculum[selectedLanguage][selectedCategory][lesson];
                   return (
                     <button
@@ -200,7 +188,7 @@ export default function ModuleManager() {
                         <div className="flex-1">
                           <div className="font-medium">{lessonInfo.title}</div>
                           <div className="text-xs text-gray-500 mt-1">
-                            {lessonInfo.topics.join(', ')}
+                            {lessonInfo.topics?.join(', ')}
                           </div>
                         </div>
                         <div className="flex items-center space-x-2 text-xs">
@@ -279,7 +267,7 @@ export default function ModuleManager() {
                 <div className="text-red-400 mr-3">⚠️</div>
                 <div>
                   <h3 className="text-sm font-medium text-red-800">Error al generar lección</h3>
-                  <p className="text-sm text-red-700 mt-1">{finalError}</p>
+                  <p className="text-sm text-red-700 mt-1">{String(finalError)}</p>
                 </div>
               </div>
             </div>
@@ -290,7 +278,7 @@ export default function ModuleManager() {
             <div className="bg-purple-50 p-6 rounded-lg border border-purple-200">
               <h3 className="font-medium text-purple-800 mb-3">📋 Lecciones Recientes:</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                {lessonHistory.slice(0, 6).map((historyItem, index) => (
+                {lessonHistory.slice(0, 6).map((historyItem: any, index: number) => (
                   <div key={index} className="flex items-center justify-between bg-white p-2 rounded border border-purple-200">
                     <div className="flex-1">
                       <div className="text-sm font-medium text-purple-800">
@@ -382,7 +370,7 @@ export default function ModuleManager() {
                 📖 Contenido Educativo
               </h4>
               <div className="ml-auto flex items-center text-xs text-gray-500">
-                🤖 Generado por IA • {currentLesson.generated_at ? new Date(currentLesson.generated_at).toLocaleString() : 'N/A'}
+                🤖 Generado por IA • {currentLesson.generated_at ? new Date(currentLesson.generated_at!).toLocaleString() : 'N/A'}
               </div>
             </div>
 
@@ -424,14 +412,14 @@ export default function ModuleManager() {
             </div>
 
             <div className="mt-3 p-2 bg-green-100 rounded text-xs text-green-800">
-              📂 <strong>Ubicación:</strong> /exports/lecciones/ • <strong>Timestamp:</strong> {currentLesson.generated_at ? new Date(currentLesson.generated_at).toLocaleString() : 'N/A'}
+              📂 <strong>Ubicación:</strong> /exports/lecciones/ • <strong>Timestamp:</strong> {currentLesson.generated_at ? new Date(currentLesson.generated_at!).toLocaleString() : 'N/A'}
             </div>
           </div>
 
           {/* Integrated Exercise Environment V4.2 */}
           {currentLesson.exercises && currentLesson.exercises.length > 0 && (
             <IntegratedExerciseEnvironment
-              exercises={currentLesson.exercises.map(ex => ex.question)}
+              exercises={currentLesson.exercises.map((ex: any) => typeof ex === 'string' ? ex : ex.description || JSON.stringify(ex))}
               lessonPath={currentLesson.path}
               language={currentLesson.path.split('.')[0]}
             />
@@ -441,7 +429,7 @@ export default function ModuleManager() {
           <div className="bg-purple-50 border border-purple-200 rounded-lg p-6">
             <h5 className="font-medium text-purple-800 mb-3">🎯 Temas Cubiertos:</h5>
             <div className="flex flex-wrap gap-2">
-              {currentLesson.topics.map((topic, index) => (
+              {currentLesson.topics?.map((topic: string, index: number) => (
                 <span
                   key={index}
                   className="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm"

@@ -1,12 +1,15 @@
-import React from 'react';
-import { Metadata } from 'next';
 import TemplatesClient from './TemplatesClient';
+import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-    title: 'Plantillas Educativas',
-    description: 'Sistema completo de plantillas metodológicas del Ecosistema 360.',
+    title: 'Plantillas Educativas - AI Code Mentor',
+    description: 'Centro de plantillas educativas del Ecosistema 360',
 };
 
-export default function TemplatesPage() {
+/**
+ * Plantillas Page (App Router)
+ * Server Component that acts as the entry point for /plantillas
+ */
+export default function PlantillasPage() {
     return <TemplatesClient />;
 }

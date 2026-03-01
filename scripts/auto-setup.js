@@ -27,25 +27,33 @@ async function autoSetup() {
     log('║           🔧 AUTO-SETUP - AI CODE MENTOR (LOCAL)         ║', 'cyan');
     log('╚══════════════════════════════════════════════════════════╝', 'cyan');
 
-    // 1. Inicializar SQLite (Esquema + Datos)
+    // 1. Backup preventivo (opcional, no bloquea el setup si falla)
     log('🗄️  [SQLITE] Comprobando base de datos local...', 'dim');
     try {
-        // [Task 2.6] Realizar backup antes de cualquier operación de setup
         const backupService = require('../lib/db/BackupService');
+        const bkInstance = backupService.backupService || backupService;
         if (fs.existsSync(path.join(process.cwd(), 'database', 'sqlite', 'curriculum.db'))) {
             log('🛡️  [BACKUP] Realizando respaldo preventivo...', 'dim');
-            await backupService.runBackup();
+            await (bkInstance.runBackup ? bkInstance.runBackup() : Promise.resolve());
         }
+    } catch (e) {
+        log(`⚠️  Backup omitido (no crítico): ${e.message}`, 'yellow');
+    }
 
-        // initDatabase maneja su propia lógica de "si existe no hago nada salvo --force"
+    // 2. Inicializar SQLite (Esquema + Datos)
+    try {
         initDatabase();
+    } catch (e) {
+        log(`⚠️  Error inicializando SQLite: ${e.message}`, 'yellow');
+    }
 
-        // [Task 2.4/3.3] Ejecutar migraciones para asegurar esquema actualizado (ej: refresh_tokens)
+    // 3. Ejecutar migraciones para asegurar esquema actualizado
+    try {
         log('🚀 [MIGRATIONS] Comprobando actualizaciones de esquema...', 'dim');
         const migrate = require('../lib/db/migrate');
         migrate();
     } catch (e) {
-        log(`⚠️  Error inicializando SQLite o backup: ${e.message}`, 'yellow');
+        log(`⚠️  Error en migraciones: ${e.message}`, 'yellow');
     }
 
     log('\n╔══════════════════════════════════════════════════════════╗', 'cyan');

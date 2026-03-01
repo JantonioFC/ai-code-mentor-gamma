@@ -1,0 +1,17 @@
+{
+  "status": "init",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:3000/",
+  "serverPort": 33605,
+  "executionArgs": {
+    "projectName": "ai-code-mentor-beta-test-gamma",
+    "projectPath": "",
+    "testIds": [],
+    "additionalInstruction": "",
+    "envs": {
+      "API_KEY": "sk-user-a4ciiSX6uDvsVKEYuTHtZxe24nd_0BNtjeHSXZCvVeBULDq7qrY7HuT9JoAlM_L5i-ewGNv_dvNk8vNXIbrxvDOqCpTnGBZdzX-zr09c4h5aOAkA6I418f1tvSX-hm6FdBE"
+    }
+  },
+  "proxy": "http://cd6b11cc-0600-4553-94a0-a6966cd111cf:s0vvdChnAMM5vyQlJnKrO9rkVlwOXzvh@tun.testsprite.com:8080"
+}

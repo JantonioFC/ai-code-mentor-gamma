@@ -1,0 +1,259 @@
+version: "2"
+type: frontend
+tech_stack:
+  - TypeScript
+  - Next.js 15.4 (App Router)
+  - React 18
+  - TailwindCSS 3
+  - Radix UI
+  - Chart.js
+  - SQLite (better-sqlite3)
+  - JWT + bcryptjs authentication
+  - Sentry monitoring
+routes:
+  - path: /
+    file: app/page.tsx
+    auth_required: false
+    description: Landing page with hero section, features overview, and CTA buttons
+  - path: /login
+    file: app/login/page.tsx
+    auth_required: false
+    description: User login page with email and password form
+  - path: /dashboard
+    file: app/dashboard/page.tsx
+    auth_required: true
+    description: Main dashboard with weekly progress, lessons summary, and quick actions
+  - path: /modulos
+    file: app/modulos/page.tsx
+    auth_required: true
+    description: Learning modules browser with week-by-week curriculum
+  - path: /codigo
+    file: app/codigo/page.tsx
+    auth_required: true
+    description: Interactive code editor/sandbox for practice
+  - path: /challenge
+    file: app/challenge/page.tsx
+    auth_required: true
+    description: Coding challenges and exercises page
+  - path: /analiticas
+    file: app/analiticas/page.tsx
+    auth_required: true
+    description: Analytics dashboard with charts showing learning progress
+  - path: /community
+    file: app/community/page.tsx
+    auth_required: true
+    description: Community feed with posts, comments, and interactions
+  - path: /connect
+    file: app/connect/page.tsx
+    auth_required: true
+    description: VS Code extension connection page with device code flow
+  - path: /peer-review
+    file: app/peer-review/page.tsx
+    auth_required: true
+    description: Peer code review interface for reviewing others code
+  - path: /plantillas
+    file: app/plantillas/page.tsx
+    auth_required: true
+    description: Code templates and boilerplate browser
+  - path: /portfolio
+    file: app/portfolio/page.tsx
+    auth_required: true
+    description: User portfolio showing completed projects and achievements
+  - path: /panel-de-control
+    file: app/panel-de-control/page.tsx
+    auth_required: true
+    description: Admin control panel with system stats and user management
+features:
+  - name: User Login
+    description: Login with email and password credentials using JWT authentication
+    files:
+      - app/login/page.tsx
+      - app/api/auth/login/route.ts
+      - lib/auth/serverAuth.ts
+    entry_route: /login
+    user_interactions:
+      - Fill email input field
+      - Fill password input field
+      - Click Login button to submit
+      - See error message on invalid credentials
+      - Redirect to dashboard on successful login
+    api_calls:
+      - method: POST
+        endpoint: /api/auth/login
+    auth_required: false
+  - name: Dashboard Overview
+    description: View learning progress with weekly stats, recent lessons, and quick action buttons
+    files:
+      - app/dashboard/page.tsx
+      - app/api/dashboard/route.ts
+    entry_route: /dashboard
+    user_interactions:
+      - View weekly progress summary
+      - See completed lessons count
+      - Click quick action buttons to navigate to modules or challenges
+      - View recent activity feed
+    api_calls:
+      - method: GET
+        endpoint: /api/dashboard
+    auth_required: true
+  - name: Learning Modules
+    description: Browse and access week-by-week learning curriculum with lessons
+    files:
+      - app/modulos/page.tsx
+      - app/api/get-modules/route.ts
+      - app/api/modules/[moduleId]/route.ts
+    entry_route: /modulos
+    user_interactions:
+      - Browse available weekly modules
+      - Click on a module to expand details
+      - View daily lesson plan within each module
+      - Navigate to specific lessons
+    api_calls:
+      - method: GET
+        endpoint: /api/get-modules
+      - method: GET
+        endpoint: /api/modules/:moduleId
+    auth_required: true
+  - name: AI Lesson Generation
+    description: Generate personalized AI-powered lessons using Gemini
+    files:
+      - app/api/generate-lesson/route.ts
+      - app/api/v1/lessons/generate/route.ts
+      - app/api/v1/lessons/stream/route.ts
+      - lib/services/LessonService.ts
+      - lib/services/SmartLessonGenerator.ts
+    entry_route: /modulos
+    user_interactions:
+      - Select a topic or module
+      - Click generate lesson button
+      - Watch streaming lesson content appear
+      - Read generated lesson with code examples
+    api_calls:
+      - method: POST
+        endpoint: /api/generate-lesson
+      - method: POST
+        endpoint: /api/v1/lessons/generate
+      - method: POST
+        endpoint: /api/v1/lessons/stream
+    auth_required: true
+  - name: Code Sandbox
+    description: Interactive code editor for practicing programming exercises
+    files:
+      - app/codigo/page.tsx
+      - app/api/sandbox/generate/route.ts
+    entry_route: /codigo
+    user_interactions:
+      - Write code in the editor
+      - Run code and see output
+      - Get AI-generated code suggestions
+    api_calls:
+      - method: POST
+        endpoint: /api/sandbox/generate
+    auth_required: true
+  - name: Coding Challenges
+    description: Practice with coding challenges and exercises
+    files:
+      - app/challenge/page.tsx
+      - app/api/exercises/route.ts
+    entry_route: /challenge
+    user_interactions:
+      - Browse available challenges
+      - Select a challenge to attempt
+      - Submit solution code
+      - View results and feedback
+    api_calls:
+      - method: GET
+        endpoint: /api/exercises
+    auth_required: true
+  - name: Analytics Dashboard
+    description: View detailed learning analytics with charts and metrics
+    files:
+      - app/analiticas/page.tsx
+      - app/api/progress/summary/route.ts
+    entry_route: /analiticas
+    user_interactions:
+      - View progress charts (Chart.js)
+      - Filter analytics by time period
+      - See competency breakdown
+    api_calls:
+      - method: GET
+        endpoint: /api/progress/summary
+    auth_required: true
+  - name: Community Feed
+    description: Social community features with posts and interactions
+    files:
+      - app/community/page.tsx
+    entry_route: /community
+    user_interactions:
+      - View community posts
+      - Create new posts
+      - Comment on posts
+      - Like/interact with content
+    api_calls: []
+    auth_required: true
+  - name: VS Code Extension Connect
+    description: Connect VS Code extension via device code authentication flow
+    files:
+      - app/connect/page.tsx
+      - app/api/auth/device/code/route.ts
+      - app/api/auth/device/verify/route.ts
+      - app/api/auth/device/token/route.ts
+    entry_route: /connect
+    user_interactions:
+      - View device code
+      - Enter verification code
+      - Confirm device authorization
+    api_calls:
+      - method: POST
+        endpoint: /api/auth/device/code
+      - method: POST
+        endpoint: /api/auth/device/verify
+      - method: POST
+        endpoint: /api/auth/device/token
+    auth_required: true
+  - name: Peer Review
+    description: Review code submissions from other users
+    files:
+      - app/peer-review/page.tsx
+    entry_route: /peer-review
+    user_interactions:
+      - Browse pending reviews
+      - Open a code submission for review
+      - Add comments and feedback
+      - Submit review with rating
+    api_calls: []
+    auth_required: true
+  - name: Portfolio
+    description: View personal portfolio with completed projects and achievements
+    files:
+      - app/portfolio/page.tsx
+      - app/api/export/portfolio/route.ts
+    entry_route: /portfolio
+    user_interactions:
+      - View completed projects list
+      - See achievements and badges
+      - Export portfolio
+    api_calls:
+      - method: GET
+        endpoint: /api/export/portfolio
+    auth_required: true
+  - name: System Health
+    description: System health check endpoints
+    files:
+      - app/api/system/health/route.ts
+      - app/api/v2/health/route.ts
+    entry_route: null
+    user_interactions: []
+    api_calls:
+      - method: GET
+        endpoint: /api/system/health
+      - method: GET
+        endpoint: /api/v2/health
+    auth_required: false
+known_limitations:
+  - issue: Community features may be UI-only without full backend integration
+    location: app/community/page.tsx
+    impact: Posts and interactions may only modify local state
+  - issue: Some API routes use Pages Router adapter pattern in App Router
+    location: app/api/v1/lessons/generate/route.ts
+    impact: Controller pattern wraps NextApiRequest/Response for compatibility
