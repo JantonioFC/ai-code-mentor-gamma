@@ -1,9 +1,0 @@
-{
-  "localPort": 3000,
-  "type": "backend",
-  "testType": "backend",
-  "projectPath": "/home/juan/Escritorio/ai-code-mentor-beta-test-gamma",
-  "testScope": "codebase",
-  "pathname": "",
-  "backendAuthType": "public"
-}

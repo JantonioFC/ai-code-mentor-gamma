@@ -1,154 +1,108 @@
-import { geminiRouter } from '../ai/router/GeminiRouter';
+/**
+ * Query Expander
+ * Expande la búsqueda del usuario (sinónimos o usando LLM) para mejorar
+ * la recuperación de contexto (recall).
+ */
+
+import { GoogleGenerativeAI } from '@google/generative-ai';
 import { cacheService } from '../cache/CacheService';
 import { logger } from '../observability/Logger';
-import { AnalysisAnalysis } from '../ai/providers/BaseProvider';
 
-interface ExpansionOptions {
-    useLLM: boolean;
-}
-
-interface LLMExpansionResponse {
-    expansions: string[];
+export interface ExpansionResult {
+    original: string;
+    expanded: string[];
+    isLLMExpanded: boolean;
 }
 
 export class QueryExpander {
-    private synonyms: Record<string, string[]>;
+    private localSynonyms: Record<string, string[]>;
+    private genAI: GoogleGenerativeAI;
 
     constructor() {
-        // Sinónimos comunes para el dominio educativo
-        this.synonyms = {
-            'algoritmo': ['procedimiento', 'pasos', 'secuencia', 'instrucciones'],
-            'condicional': ['if', 'decisión', 'selección', 'condición'],
-            'repetición': ['loop', 'bucle', 'ciclo', 'iteración'],
-            'variable': ['dato', 'valor', 'contenedor', 'almacén'],
-            'función': ['procedimiento', 'rutina', 'bloque', 'módulo'],
-            'scratch': ['bloques', 'visual', 'arrastrar'],
-            'pensamiento computacional': ['lógica', 'resolución de problemas', 'abstracción']
+        this.genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
+        this.localSynonyms = {
+            'bucle': ['loop', 'cilo', 'iteración', 'for', 'while', 'do while'],
+            'arreglo': ['array', 'lista', 'vector', 'colección'],
+            'función': ['metodo', 'rutina', 'procedimiento', 'callback', 'arrow function'],
+            'objeto': ['diccionario', 'mapa', 'hash', 'json', 'struct'],
+            'clase': ['prototipo', 'oop', 'poo', 'objeto', 'instancia'],
+            'html': ['dom', 'etiqueta', 'marcado', 'estructura web'],
+            'css': ['estilo', 'diseño', 'cascada', 'flexbox', 'grid'],
+            'react': ['componente', 'estado', 'props', 'hook', 'jsx'],
+            'backend': ['servidor', 'api', 'node', 'express', 'base de datos'],
+            'frontend': ['cliente', 'ui', 'ux', 'navegador', 'browser'],
+            'async': ['asíncrono', 'promesa', 'promise', 'await', 'callback']
         };
     }
 
     /**
-     * Expande una query con sinónimos locales.
+     * Expande una query buscando sinónimos o usando LLM para queries complejas.
      */
-    expandWithSynonyms(query: string): string[] {
-        const queries = [query];
-        const lowerQuery = query.toLowerCase();
+    async expandQuery(query: string, useLLM: boolean = false): Promise<ExpansionResult> {
+        if (!query || query.trim().length === 0) {
+            return { original: query, expanded: [], isLLMExpanded: false };
+        }
 
-        for (const [term, synonyms] of Object.entries(this.synonyms)) {
-            if (lowerQuery.includes(term)) {
-                for (const syn of synonyms) {
-                    queries.push(query.replace(new RegExp(term, 'gi'), syn));
+        const normalizedQuery = query.toLowerCase().trim();
+        const words = normalizedQuery.split(/\s+/);
+        const expansions = new Set<string>();
+
+        for (const word of words) {
+            if (this.localSynonyms[word]) {
+                for (const syn of this.localSynonyms[word]) {
+                    expansions.add(syn);
                 }
             }
         }
 
-        return Array.from(new Set(queries)); // Eliminar duplicados
-    }
+        let isLLMExpanded = false;
 
-    /**
-     * Expande query usando LLM para generar reformulaciones.
-     */
-    async expandWithLLM(query: string, numExpansions: number = 3): Promise<string[]> {
-        // Verificar cache
-        const cacheKey = `query_expansion:${query}`;
-        const cached = await cacheService.get<string[]>(cacheKey);
-        if (cached) {
-            return cached;
-        }
-
-        try {
-            const prompt = `Genera ${numExpansions} reformulaciones de esta consulta para búsqueda semántica.
-Contexto: Plataforma educativa de programación para niños (Scratch, pensamiento computacional).
-
-**CONSULTA ORIGINAL:** "${query}"
-
-**INSTRUCCIONES:**
-- Genera variaciones que capturen la misma intención
-- Incluye sinónimos y formas alternativas de preguntar
-- Responde SOLO con JSON: { "expansions": ["query1", "query2", "query3"] }
-
-**RESPUESTA:**`;
-
-            const response = await geminiRouter.analyze({
-                code: '',
-                language: 'es',
-                phase: 'rag-expansion',
-                analysisType: 'expansion',
-                systemPrompt: 'You are a query expansion assistant. Respond with JSON.',
-                messages: [{ role: 'user', content: prompt }]
-            });
-
-            // Asumimos que la respuesta viene en 'analysis'
-            const expansions = this._parseExpansions(response.analysis, query);
-
-            // Guardar en cache (1 hora)
-            cacheService.set(cacheKey, expansions, 3600);
-
-            return expansions;
-
-        } catch (error: unknown) {
-            const message = error instanceof Error ? error.message : String(error);
-            logger.error(`[QueryExpander] Error LLM: ${message}`);
-            return [query];
-        }
-    }
-
-    /**
-     * Expansión híbrida: sinónimos locales + LLM.
-     */
-    async expand(query: string, options: ExpansionOptions = { useLLM: true }): Promise<string[]> {
-        const localExpansions = this.expandWithSynonyms(query);
-
-        if (options.useLLM) {
-            const llmExpansions = await this.expandWithLLM(query);
-            return Array.from(new Set([...localExpansions, ...llmExpansions]));
-        }
-
-        return localExpansions;
-    }
-
-    /**
-     * Parsea la respuesta del LLM.
-     */
-    private _parseExpansions(response: AnalysisAnalysis | string, originalQuery: string): string[] {
-        try {
-            let parsed: LLMExpansionResponse | null = null;
-
-            if (typeof response === 'string') {
-                const jsonMatch = response.match(/\{[\s\S]*\}/);
-                parsed = jsonMatch ? JSON.parse(jsonMatch[0]) : null;
-            } else if (response && typeof response === 'object') {
-                // If it's already an object, check if it has the expansions directly
-                if ('expansions' in response && Array.isArray(response.expansions)) {
-                    parsed = response as unknown as LLMExpansionResponse;
-                } else if ('feedback' in response && typeof response.feedback === 'string') {
-                    // Try parsing feedback if it contains JSON
-                    const jsonMatch = response.feedback.match(/\{[\s\S]*\}/);
-                    parsed = jsonMatch ? JSON.parse(jsonMatch[0]) : null;
+        if (useLLM) {
+            try {
+                const llmExpansions = await this._expandWithLLM(query);
+                for (const syn of llmExpansions) {
+                    expansions.add(syn);
                 }
+                isLLMExpanded = true;
+            } catch (error: any) {
+                logger.warn('[QueryExpander] Falló la expansión por LLM. Usando solo local.', { error: error.message });
             }
-
-            if (parsed?.expansions && Array.isArray(parsed.expansions)) {
-                return [originalQuery, ...parsed.expansions];
-            }
-
-            return [originalQuery];
-
-        } catch (e: unknown) {
-            const message = e instanceof Error ? e.message : String(e);
-            logger.error(`[QueryExpander] Error parsing: ${message}`);
-            return [originalQuery];
         }
+
+        return {
+            original: query,
+            expanded: Array.from(expansions),
+            isLLMExpanded
+        };
     }
 
-    /**
-     * Agrega sinónimos personalizados al diccionario.
-     */
-    addSynonyms(term: string, synonyms: string[]): void {
-        const existing = this.synonyms[term.toLowerCase()] || [];
-        this.synonyms[term.toLowerCase()] = Array.from(new Set([...existing, ...synonyms]));
+    private async _expandWithLLM(query: string): Promise<string[]> {
+        const cacheKey = `query-expansion:${query}`;
+        return cacheService.getOrSet(cacheKey, async () => {
+            const prompt = `Escribe 3 variaciones o sinónimos de la siguiente consulta de programación separados por coma: "${query}"`;
+            try {
+                const model = this.genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
+                const response = await model.generateContent(prompt);
+                const text = response.response.text();
+
+                if (text) {
+                    return text.split(',')
+                        .map((s: string) => s.trim().toLowerCase())
+                        .filter((s: string) => s.length > 0 && s !== query.toLowerCase());
+                }
+                return [];
+            } catch (error: any) {
+                logger.error('[QueryExpander] Error generando expansión LLM', { error: error.message });
+                throw error;
+            }
+        }, 86400);
+    }
+
+    buildFtsQuery(expansionResult: ExpansionResult): string {
+        return [expansionResult.original, ...expansionResult.expanded]
+            .map(t => `"${t.replace(/"/g, '""')}"`)
+            .join(' OR ');
     }
 }
 
-// Exportar singleton
 export const queryExpander = new QueryExpander();

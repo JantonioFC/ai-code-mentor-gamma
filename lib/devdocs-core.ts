@@ -1,6 +1,8 @@
 import { promises as fs } from 'fs';
 import * as path from 'path';
 import { logger } from './observability/Logger';
+import { contentRetriever } from './rag/ContentRetriever';
+import { RerankedResult } from './rag/Reranker';
 
 /**
  * DEVDOCS RETRIEVER - Sistema de Recuperación Autónomo para IRP
@@ -163,6 +165,31 @@ export async function retrieveDocumentationForCode(codeSnippet: string, technolo
     }
 
     const normalizedCode = codeSnippet.trim();
+
+    try {
+        // 1. Try RAG first
+        logger.info(`[DEVDOCS-RETRIEVER] Intentando RAG para snippet de código...`);
+        const query = technology ? `Tecnología: ${technology}. Código: ${normalizedCode}` : normalizedCode;
+        const ragResults = await contentRetriever.retrieve(query, { useLLMExpansion: true, limit: 3 });
+
+        if (ragResults && ragResults.length > 0) {
+            logger.info(`[DEVDOCS-RETRIEVER] RAG encontró ${ragResults.length} resultados.`);
+            return ragResults.map((result: RerankedResult, index: number) => ({
+                entity: `RAG Result ${index + 1}`,
+                url: '#',
+                title: `Semana ${result.semanaId} - Día ${result.dia} (P${result.pomodoroIndex})`,
+                content: result.text,
+                technology: technology || 'Mixto',
+                retrievedAt: new Date().toISOString(),
+                source: 'rag-engine',
+                fallback: false
+            }));
+        }
+    } catch (error: any) {
+        logger.warn(`[DEVDOCS-RETRIEVER] Error en RAG, cambiando a fallback estático: ${error.message}`);
+    }
+
+    logger.info(`[DEVDOCS-RETRIEVER] Usando fallback estático de DevDocs`);
     const detectedTechnology = technology || detectTechnologyFromCode(normalizedCode);
     const entities = identifyCodeEntities(normalizedCode, detectedTechnology);
 
@@ -256,14 +283,134 @@ async function fetchLocalEntityDocumentation(entity: string, technologySlug: str
 }
 
 function generateFallbackDocumentation(entity: string, technologySlug: string): string {
-    return `### ${entity}\n\nDocumentación básica para ${entity} en ${technologySlug}. (Modo Fallback)`;
+    const fallbackTemplates: Record<string, Record<string, string>> = {
+        'javascript': {
+            'Array.prototype.map': 'El método map() crea un nuevo array con los resultados de la llamada a la función indicada aplicados a cada uno de sus elementos.',
+            'Array.prototype.filter': 'El método filter() crea un nuevo array con todos los elementos que cumplan la condición implementada por la función dada.',
+            'Array.prototype.reduce': 'El método reduce() ejecuta una función reductora sobre cada elemento de un array, devolviendo como resultado un único valor.',
+            'Array.prototype.forEach': 'El método forEach() ejecuta la función indicada una vez por cada elemento del array.',
+            'console.log': 'El método console.log() muestra un mensaje en la consola web (o del intérprete JavaScript).',
+            'document.getElementById': 'El método getElementById() devuelve una referencia al elemento cuyo ID coincide con la cadena especificada.',
+            'Promise': 'El objeto Promise representa la eventual finalización (o falla) de una operación asíncrona y su valor resultante.',
+            'async/await': 'La sintaxis async/await permite escribir código asíncrono que se ve y se comporta más como código síncrono.',
+            'Object.keys': 'El método Object.keys() devuelve un array de las propiedades names de un objeto.',
+            'JSON.parse': 'El método JSON.parse() analiza una cadena de texto como JSON y construye el valor JavaScript descrito por dicha cadena.'
+        },
+        'python': {
+            'len': 'La función len() devuelve la longitud (número de elementos) de un objeto.',
+            'range': 'La función range() devuelve una secuencia de números, comenzando desde 0 por defecto.',
+            'print': 'La función print() imprime el texto especificado en la pantalla.',
+            'list': 'Una lista es una colección que es ordenada y modificable. Permite miembros duplicados.',
+            'dict': 'Un diccionario es una colección que es ordenada, modificable y no permite duplicados.',
+            'str.split': 'El método split() divide una cadena en una lista usando un separador especificado.',
+            'str.join': 'El método join() toma todos los elementos de un iterable y los un en una cadena.',
+            'open': 'La función open() abre un archivo y devuelve el objeto archivo correspondiente.',
+            'enumerate': 'La función enumerate() devuelve un objeto enumerate, que contiene pares de (contador, valor).',
+            'zip': 'La función zip() devuelve un objeto zip, que es un iterador de tuplas.'
+        },
+        'react': {
+            'useState': 'El Hook useState permite agregar estado local React a componentes funcionales.',
+            'useEffect': 'El Hook useEffect permite realizar efectos secundarios en componentes funcionales.',
+            'Component': 'La clase Component es la clase base para componentes React definidos como clases ES6.',
+            'createElement': 'React.createElement() crea y devuelve un nuevo elemento React del tipo dado.',
+            'Fragment': 'React.Fragment permite agrupar una lista de hijos sin agregar nodos extra al DOM.'
+        },
+        'html': {
+            'div': 'El elemento HTML <div> es un contenedor genérico para contenido de flujo.',
+            'span': 'El elemento HTML <span> es un contenedor genérico en línea para contenido de frases.',
+            'img': 'El elemento HTML <img> incrusta una imagen en el documento.',
+            'a': 'El elemento HTML <a> crea un hipervínculo a páginas web, archivos, direcciones de email, ubicaciones en la misma página, o cualquier otra cosa que una URL pueda direccionar.',
+            'form': 'El elemento HTML <form> representa una sección de documento que contiene controles interactivos para enviar información.'
+        },
+        'css': {
+            'display': 'La propiedad CSS display establece si un elemento se trata como un bloque o elemento en línea.',
+            'color': 'La propiedad CSS color establece el color del texto y decoraciones de texto.',
+            'margin': 'La propiedad CSS margin establece el área de margen en los cuatro lados de un elemento.',
+            'padding': 'La propiedad CSS padding establece el área de relleno en los cuatro lados de un elemento.',
+            'background': 'La propiedad CSS background es una forma abreviada para establecer valores de fondo individuales.'
+        }
+    };
+
+    const techTemplates = fallbackTemplates[technologySlug] || {};
+    const specificDoc = techTemplates[entity];
+
+    if (specificDoc) {
+        return `### ${entity}\n\n${specificDoc}\n\n**🔄 Fuente:** Documentación básica fallback - Funcionalidad limitada pero operacional\n\n**🔗 Referencia Oficial:** https://devdocs.io/${technologySlug}/${entity.toLowerCase().replace(/[^a-zA-Z0-9]/g, '-')}\n\n**ℹ️ Nota:** Para documentación completa, ejecute: \`node scripts/sync-devdocs.js --tech ${technologySlug}\``;
+    }
+
+    return `### ${entity}\n\nEntidad de **${technologySlug}** identificada en el código del estudiante.\n\n**🔄 Estado:** Modo fallback activo - documentación específica no disponible localmente.\n\n**🔗 Referencia Oficial:** https://devdocs.io/${technologySlug}/\n\n**📚 Recomendaciones para el estudiante:**\n- Consulte la documentación oficial en el enlace anterior\n- Revise ejemplos de uso de esta entidad en proyectos similares\n- Practique con ejemplos básicos para comprender su funcionamiento\n\n**⚙️ Tipo:** Función/Método/Entidad de ${technologySlug}\n\n**🔍 Para administradores:** Ejecute \`node scripts/sync-devdocs.js --tech ${technologySlug}\` para sincronizar documentación completa.`;
 }
 
 export function generateFallbackTechnologyIndex(matchedDoc: DevDocsMasterItem, technologyName: string): DevDocsTechnologyIndex {
+    const commonEntitiesByTech: Record<string, { name: string, path: string, type: string }[]> = {
+        'javascript': [
+            { name: 'Array.prototype.map', path: 'global_objects/array/map', type: 'method' },
+            { name: 'Array.prototype.filter', path: 'global_objects/array/filter', type: 'method' },
+            { name: 'Array.prototype.reduce', path: 'global_objects/array/reduce', type: 'method' },
+            { name: 'Array.prototype.forEach', path: 'global_objects/array/foreach', type: 'method' },
+            { name: 'console.log', path: 'api/console/log', type: 'method' },
+            { name: 'document.getElementById', path: 'api/document/getelementbyid', type: 'method' },
+            { name: 'Promise', path: 'global_objects/promise', type: 'object' },
+            { name: 'async/await', path: 'statements/async_function', type: 'statement' },
+            { name: 'Object.keys', path: 'global_objects/object/keys', type: 'method' },
+            { name: 'JSON.parse', path: 'global_objects/json/parse', type: 'method' }
+        ],
+        'python': [
+            { name: 'len', path: 'library/functions/len', type: 'builtin' },
+            { name: 'range', path: 'library/functions/range', type: 'builtin' },
+            { name: 'print', path: 'library/functions/print', type: 'builtin' },
+            { name: 'list', path: 'library/stdtypes/list', type: 'type' },
+            { name: 'dict', path: 'library/stdtypes/dict', type: 'type' },
+            { name: 'str.split', path: 'library/stdtypes/str/split', type: 'method' },
+            { name: 'str.join', path: 'library/stdtypes/str/join', type: 'method' },
+            { name: 'open', path: 'library/functions/open', type: 'builtin' },
+            { name: 'enumerate', path: 'library/functions/enumerate', type: 'builtin' },
+            { name: 'zip', path: 'library/functions/zip', type: 'builtin' }
+        ],
+        'react': [
+            { name: 'useState', path: 'reference/react/usestate', type: 'hook' },
+            { name: 'useEffect', path: 'reference/react/useeffect', type: 'hook' },
+            { name: 'Component', path: 'reference/react/component', type: 'class' },
+            { name: 'createElement', path: 'reference/react/createelement', type: 'function' },
+            { name: 'Fragment', path: 'reference/react/fragment', type: 'component' }
+        ],
+        'html': [
+            { name: 'div', path: 'element/div', type: 'element' },
+            { name: 'span', path: 'element/span', type: 'element' },
+            { name: 'img', path: 'element/img', type: 'element' },
+            { name: 'a', path: 'element/a', type: 'element' },
+            { name: 'form', path: 'element/form', type: 'element' }
+        ],
+        'css': [
+            { name: 'display', path: 'display', type: 'property' },
+            { name: 'color', path: 'color', type: 'property' },
+            { name: 'margin', path: 'margin', type: 'property' },
+            { name: 'padding', path: 'padding', type: 'property' },
+            { name: 'background', path: 'background', type: 'property' }
+        ]
+    };
+
+    const techType = detectTechnologyType(matchedDoc.slug, matchedDoc.name);
+    const commonEntities = commonEntitiesByTech[techType] || [];
+
+    const fallbackEntries: DevDocsEntry[] = commonEntities.map(entity => ({
+        name: entity.name,
+        path: entity.path,
+        type: entity.type || 'unknown',
+        fallback: true
+    }));
+
+    fallbackEntries.push({
+        name: `${matchedDoc.name || technologyName} Documentation`,
+        path: 'index',
+        type: 'documentation',
+        fallback: true
+    });
+
     return {
         slug: matchedDoc.slug,
         name: matchedDoc.name || technologyName,
-        entries: [],
+        entries: fallbackEntries,
         version: 'fallback',
         syncedAt: new Date().toISOString(),
         syncMethod: 'fallback'

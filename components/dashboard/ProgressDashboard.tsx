@@ -31,7 +31,7 @@ export default function ProgressDashboard() {
     if (!data) return null;
 
     return (
-        <div className="bg-white p-8 rounded-3xl border shadow-sm">
+        <div className="bg-white p-8 rounded-3xl border shadow-sm" data-testid="progress-dashboard-container">
             <div className="flex justify-between items-end mb-8">
                 <div>
                     <h2 className="text-3xl font-black text-gray-900">Tu Ruta 360</h2>
@@ -39,7 +39,7 @@ export default function ProgressDashboard() {
                 </div>
                 <div className="text-right">
                     <p className="text-[10px] font-black uppercase text-gray-400">Progreso Global</p>
-                    <p className="text-4xl font-black text-indigo-600">{data.summary.porcentajeTotalCompletado}%</p>
+                    <p className="text-4xl font-black text-indigo-600" data-testid="global-progress-value">{data.summary.porcentajeTotalCompletado}%</p>
                 </div>
             </div>
 

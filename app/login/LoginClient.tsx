@@ -139,6 +139,7 @@ export default function LoginClient() {
                                 <input
                                     type="email"
                                     required
+                                    data-testid="login-email"
                                     value={loginData.email}
                                     onChange={(e) => setLoginData(prev => ({ ...prev, email: e.target.value }))}
                                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -150,6 +151,7 @@ export default function LoginClient() {
                                 <input
                                     type="password"
                                     required
+                                    data-testid="login-password"
                                     value={loginData.password}
                                     onChange={(e) => setLoginData(prev => ({ ...prev, password: e.target.value }))}
                                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -159,6 +161,7 @@ export default function LoginClient() {
                             <div className="space-y-3 pt-4">
                                 <button
                                     type="submit"
+                                    data-testid="login-submit"
                                     disabled={isLoading || authLoading}
                                     className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 rounded-md font-semibold hover:from-blue-700 hover:to-purple-700 transition-all disabled:opacity-50"
                                 >
@@ -167,6 +170,7 @@ export default function LoginClient() {
                                 <button
                                     type="button"
                                     onClick={handleQuickDemo}
+                                    data-testid="login-demo-btn"
                                     disabled={isLoading || authLoading}
                                     className="w-full bg-green-600 text-white py-3 rounded-md font-semibold hover:bg-green-700 transition-all disabled:opacity-50"
                                 >

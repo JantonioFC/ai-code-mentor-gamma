@@ -33,6 +33,7 @@ export default function DashboardClient() {
                             <button
                                 key={t.id}
                                 onClick={() => setActiveTab(t.id)}
+                                data-testid={`dashboard-tab-${t.id}`}
                                 className={`flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-black transition-all ${activeTab === t.id ? 'bg-white shadow-sm text-indigo-600' : 'text-gray-500 hover:text-gray-900'
                                     }`}
                             >

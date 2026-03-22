@@ -1,0 +1,52 @@
+[
+  {
+    "id": "TC001",
+    "title": "post_api_auth_login_should_authenticate_user_and_return_jwt",
+    "description": "Test the POST /api/auth/login endpoint to verify that it correctly authenticates users with valid email and password credentials, returns a JWT token, and denies access with invalid credentials."
+  },
+  {
+    "id": "TC002",
+    "title": "get_api_dashboard_should_return_user_progress_and_recent_activity",
+    "description": "Test the GET /api/dashboard endpoint to ensure it returns the authenticated user's weekly progress summary, completed lessons count, and recent activity feed."
+  },
+  {
+    "id": "TC003",
+    "title": "get_api_get_modules_should_return_list_of_learning_modules",
+    "description": "Test the GET /api/get-modules endpoint to verify it returns the list of available weekly learning modules for authenticated users."
+  },
+  {
+    "id": "TC004",
+    "title": "get_api_modules_moduleid_should_return_module_details_or_error",
+    "description": "Test the GET /api/modules/:moduleId endpoint to verify it returns detailed information about a specific module when a valid moduleId is provided, and returns an error or empty state when the moduleId is invalid."
+  },
+  {
+    "id": "TC005",
+    "title": "post_api_generate_lesson_should_stream_personalized_lesson_content",
+    "description": "Test the POST /api/generate-lesson endpoint to verify it generates personalized AI-powered lessons with streaming content and code examples, and handles errors with appropriate messages and retry options."
+  },
+  {
+    "id": "TC006",
+    "title": "post_api_sandbox_generate_should_run_code_and_return_output_or_errors",
+    "description": "Test the POST /api/sandbox/generate endpoint to verify it executes user-submitted code in the sandbox, returns program output on success, and returns runtime error stacktrace on failure."
+  },
+  {
+    "id": "TC007",
+    "title": "get_api_exercises_should_return_list_of_coding_challenges",
+    "description": "Test the GET /api/exercises endpoint to verify it returns a list of available coding challenges for authenticated users."
+  },
+  {
+    "id": "TC008",
+    "title": "get_api_progress_summary_should_return_learning_analytics_data",
+    "description": "Test the GET /api/progress/summary endpoint to verify it returns learning progress charts data, filters analytics by time period, and provides competency breakdowns."
+  },
+  {
+    "id": "TC009",
+    "title": "post_api_auth_device_code_should_generate_device_code_for_extension",
+    "description": "Test the POST /api/auth/device/code endpoint to verify it generates a device code for VS Code extension connection and returns it to the user."
+  },
+  {
+    "id": "TC010",
+    "title": "get_api_export_portfolio_should_return_user_portfolio_export_file",
+    "description": "Test the GET /api/export/portfolio endpoint to verify it returns the authenticated user's portfolio export file and handles server errors gracefully."
+  }
+]

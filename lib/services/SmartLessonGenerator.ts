@@ -51,7 +51,8 @@ export class SmartLessonGenerator {
                     logger.warn(`[SmartGen] Clarity Check Failed: ${error instanceof Error ? error.message : String(error)}. Retrying...`);
 
                     if (queryExpander) {
-                        const expandedQueries: string[] = await queryExpander.expand(params.topic, { useLLM: true });
+                        const expansion = await queryExpander.expandQuery(params.topic, true);
+                        const expandedQueries = expansion.expanded;
                         const additionalContext = await Promise.all(
                             expandedQueries.map((q: string) => this._retrieve(q))
                         );
@@ -105,7 +106,7 @@ export class SmartLessonGenerator {
                 const results = await contentRetriever.retrieve(query);
                 // Ensure array of strings
                 if (Array.isArray(results)) {
-                    return results.map((r: unknown) => typeof r === 'string' ? r : JSON.stringify(r));
+                    return results.map((r: any) => typeof r === 'string' ? r : (r.text || JSON.stringify(r)));
                 }
                 return [];
             }

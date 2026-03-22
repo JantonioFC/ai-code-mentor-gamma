@@ -42,7 +42,7 @@ const PhaseProgressBar: React.FC<PhaseProgressBarProps> = ({
     const textColorClass = getTextColorClass(porcentajeCompletado);
 
     return (
-        <div className="bg-white rounded-lg border border-gray-200 p-4 hover:shadow-md transition-shadow">
+        <div className="bg-white rounded-lg border border-gray-200 p-4 hover:shadow-md transition-shadow" data-testid={`phase-progress-${faseId}`}>
             <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center">
                     <span className="text-lg mr-2">{phaseIcon}</span>
@@ -56,7 +56,7 @@ const PhaseProgressBar: React.FC<PhaseProgressBarProps> = ({
                     </div>
                 </div>
                 <div className="text-right">
-                    <span className={`text-lg font-bold ${textColorClass}`}>
+                    <span className={`text-lg font-bold ${textColorClass}`} data-testid={`phase-percentage-${faseId}`}>
                         {porcentajeCompletado}%
                     </span>
                 </div>

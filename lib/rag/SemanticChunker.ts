@@ -3,54 +3,64 @@
  * En lugar de chunks fijos, divide por oraciones y tópicos.
  */
 
-export interface Chunk {
+export interface ChunkMetadata {
+    chunkIndex?: number;
+    semanaId?: number;
+    titulo?: string;
+    tematica?: string;
+    dia?: number;
+    pomodoroIndex?: number;
+    concepto?: string;
+    type?: 'week_summary' | 'pomodoro' | string;
+    [key: string]: any;
+}
+
+export interface ChunkResult {
     text: string;
     index: number;
-    metadata: Record<string, unknown>;
-    type: string;
     startPosition?: number;
     endPosition?: number;
+    metadata: ChunkMetadata;
+    type: 'single' | 'heading' | 'list' | 'code' | 'example' | 'quiz' | 'paragraph' | 'summary' | 'educational' | string;
     context?: {
         before: string;
         after: string;
     };
 }
 
-export interface WeekData {
-    semana: number;
-    titulo_semana: string;
-    tematica: string;
-    objetivos?: string[];
-    esquema_diario?: Array<{
-        concepto: string;
-        pomodoros: string[];
-    }>;
+export interface SemanticChunkerOptions {
+    maxChunkSize?: number;
+    minChunkSize?: number;
+    overlapSize?: number;
 }
 
 export class SemanticChunker {
-    private maxChunkSize: number;
-    private minChunkSize: number;
-    private overlapSize: number;
-    private delimiters: RegExp[];
+    maxChunkSize: number;
+    minChunkSize: number;
+    overlapSize: number;
+    delimiters: RegExp[];
 
-    constructor(options: { maxChunkSize?: number; minChunkSize?: number; overlapSize?: number } = {}) {
+    constructor(options: SemanticChunkerOptions = {}) {
         this.maxChunkSize = options.maxChunkSize || 500; // caracteres
         this.minChunkSize = options.minChunkSize || 100;
         this.overlapSize = options.overlapSize || 50;
 
         // Delimitadores semánticos por prioridad
         this.delimiters = [
-            /\n\n+/,           // Párrafos
+            /\n\n+/,                // Párrafos
             /\.\s+(?=[A-ZÁÉÍÓÚ])/,  // Oraciones (inicio mayúscula)
-            /[;:]\s+/,         // Punto y coma, dos puntos
-            /,\s+/             // Comas (último recurso)
+            /[;:]\s+/,              // Punto y coma, dos puntos
+            /,\s+/                  // Comas (último recurso)
         ];
     }
 
     /**
      * Divide texto en chunks semánticos.
+     * @param text - Texto a dividir
+     * @param metadata - Metadata a añadir a cada chunk
+     * @returns Chunks con texto, metadata e índice
      */
-    chunk(text: string, metadata: Record<string, unknown> = {}): Chunk[] {
+    chunk(text: string, metadata: ChunkMetadata = {}): ChunkResult[] {
         if (!text || text.length <= this.maxChunkSize) {
             return [{
                 text,
@@ -60,7 +70,7 @@ export class SemanticChunker {
             }];
         }
 
-        const chunks: Chunk[] = [];
+        const chunks: ChunkResult[] = [];
         let remaining = text;
         let index = 0;
         let position = 0;
@@ -102,6 +112,7 @@ export class SemanticChunker {
 
     /**
      * Encuentra el mejor punto de corte semántico.
+     * @private
      */
     private _findBestSplitPoint(text: string, maxLength: number): number {
         const searchWindow = text.substring(0, maxLength);
@@ -128,8 +139,9 @@ export class SemanticChunker {
 
     /**
      * Detecta el tipo de contenido del chunk.
+     * @private
      */
-    private _detectChunkType(text: string): string {
+    private _detectChunkType(text: string): ChunkResult['type'] {
         const lower = text.toLowerCase();
 
         if (/^#+\s/.test(text) || /^\*\*/.test(text)) return 'heading';
@@ -143,12 +155,15 @@ export class SemanticChunker {
 
     /**
      * Chunking especializado para currículo educativo.
+     * Divide respetando estructura de semana/día/pomodoro.
+     * @param weekData - Datos de una semana
+     * @returns Chunks semánticos educativos
      */
-    chunkCurriculum(weekData: WeekData): Chunk[] {
-        const chunks: Chunk[] = [];
+    chunkCurriculum(weekData: any): ChunkResult[] {
+        const chunks: ChunkResult[] = [];
         let globalIndex = 0;
 
-        const weekMeta: Record<string, unknown> = {
+        const weekMeta: ChunkMetadata = {
             semanaId: weekData.semana,
             titulo: weekData.titulo_semana,
             tematica: weekData.tematica
@@ -198,8 +213,11 @@ export class SemanticChunker {
 
     /**
      * Añade contexto de chunks vecinos (windowing).
+     * @param chunks 
+     * @param windowSize 
+     * @returns Chunks con ventana de contexto
      */
-    addContextWindow(chunks: Chunk[], windowSize: number = 1): Chunk[] {
+    addContextWindow(chunks: ChunkResult[], windowSize: number = 1): ChunkResult[] {
         return chunks.map((chunk, i) => {
             const prevChunks = chunks.slice(Math.max(0, i - windowSize), i);
             const nextChunks = chunks.slice(i + 1, i + 1 + windowSize);

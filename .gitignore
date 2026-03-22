@@ -112,3 +112,4 @@ vscode-extension/out/
 vscode-extension/.vscode/
 vscode-extension/*.vsix
 audit_reports/
+_archive/

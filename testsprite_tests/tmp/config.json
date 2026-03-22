@@ -1,17 +1,19 @@
 {
-  "status": "init",
+  "status": "commited",
   "type": "frontend",
   "scope": "codebase",
-  "localEndpoint": "http://localhost:3000/",
-  "serverPort": 33605,
+  "localEndpoint": "http://localhost:3000",
+  "loginUser": "demo@aicodementor.com",
+  "loginPassword": "demo123",
   "executionArgs": {
-    "projectName": "ai-code-mentor-beta-test-gamma",
-    "projectPath": "",
+    "projectName": "ai-code-mentor-gamma",
+    "projectPath": "/home/juan/Escritorio/ai-code-mentor-gamma/",
     "testIds": [],
-    "additionalInstruction": "",
+    "additionalInstruction": "Use credentials demo@aicodementor.com / demo123 if prompted for login. The app is running on http://localhost:3000. Focus on navigating to /dashboard and /modulos.",
     "envs": {
-      "API_KEY": "sk-user-a4ciiSX6uDvsVKEYuTHtZxe24nd_0BNtjeHSXZCvVeBULDq7qrY7HuT9JoAlM_L5i-ewGNv_dvNk8vNXIbrxvDOqCpTnGBZdzX-zr09c4h5aOAkA6I418f1tvSX-hm6FdBE"
+      "API_KEY": "sk-user-VwBO6y1dcF5D9K7454ETfvDh0p_DKuCdU9kGEfs3Pi-ETJkXq2DUoSP2uxsjeuXFxxwT9HIzyPAZVt2T0Le2QZ9GCTPHjTk_fJ9KxBYJJhXZnEpoYDUL4mfpMx5FXjadSCU"
     }
   },
-  "proxy": "http://cd6b11cc-0600-4553-94a0-a6966cd111cf:s0vvdChnAMM5vyQlJnKrO9rkVlwOXzvh@tun.testsprite.com:8080"
+  "serverPort": 38039,
+  "proxy": "http://62e001fa-ab2c-41ff-85c3-0182897ad87c:kMhmdFTNlgI3rVejU1NCXuuA9VuhZpnK@tun.testsprite.com:8080"
 }

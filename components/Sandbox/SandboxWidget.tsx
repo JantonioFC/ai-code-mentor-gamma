@@ -27,16 +27,7 @@ interface ProcessedLesson {
     inputLength: number;
 }
 
-const formatMarkdownContent = (text: string) => {
-    if (!text) return null;
-    const lines = text.split('\n');
-    return lines.map((line, i) => {
-        if (line.startsWith('### ')) return <h3 key={i} className="text-lg font-bold mt-4 mb-2">{line.replace('### ', '')}</h3>;
-        if (line.startsWith('## ')) return <h2 key={i} className="text-xl font-bold mt-6 mb-3">{line.replace('## ', '')}</h2>;
-        if (line.startsWith('```')) return null; // Simplified for MVP migration
-        return <p key={i} className="mb-2 text-gray-700 leading-relaxed">{line}</p>;
-    });
-};
+import LessonRenderer from './LessonRenderer';
 
 export default function SandboxWidget() {
     const { session } = useAuth();
@@ -137,7 +128,9 @@ export default function SandboxWidget() {
 
                         <div className="bg-white rounded-xl shadow p-8 border">
                             <h1 className="text-4xl font-black text-gray-900 mb-6">{generatedContent.title}</h1>
-                            <div className="prose max-w-none">{formatMarkdownContent(generatedContent.lesson)}</div>
+                            <div className="prose max-w-none">
+                                <LessonRenderer content={generatedContent.lesson} />
+                            </div>
                         </div>
 
                         {generatedContent.exercises.length > 0 && (

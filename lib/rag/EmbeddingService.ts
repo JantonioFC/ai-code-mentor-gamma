@@ -1,35 +1,35 @@
-
+/**
+ * Embedding Service
+ * Genera y gestiona embeddings para búsqueda semántica.
+ * 
+ * NOTA: Usa la API de Gemini para embeddings.
+ */
+import db from '../db';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { cacheService } from '../cache/CacheService';
-import { db } from '../db';
 import { logger } from '../observability/Logger';
 
-interface EmbeddingResult {
+export interface PomodoroSearchResult {
     semanaId: number;
     dia: number;
     pomodoroIndex: number;
     text: string;
     similarity: number;
-}
-
-interface IndexStats {
-    indexed: number;
-    skipped: number;
+    [key: string]: any;
 }
 
 export class EmbeddingService {
     private genAI: GoogleGenerativeAI;
-    private model: { embedContent(text: string): Promise<{ embedding: { values: number[] } }> };
-    private dimension: number;
-    private cacheEnabled: boolean;
-    private cacheTTL: number;
+    private model: any;
+    public dimension: number;
+    public cacheEnabled: boolean;
+    public cacheTTL: number;
 
     constructor() {
-        const apiKey = process.env.GEMINI_API_KEY || '';
-        if (!apiKey) {
-            logger.warn('[EmbeddingService] GEMINI_API_KEY not found');
+        if (!process.env.GEMINI_API_KEY) {
+            logger.warn('[EmbeddingService] GEMINI_API_KEY no detectada.');
         }
-        this.genAI = new GoogleGenerativeAI(apiKey);
+        this.genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
         this.model = this.genAI.getGenerativeModel({ model: 'text-embedding-004' });
         this.dimension = 768; // Dimensión del embedding de Gemini
         this.cacheEnabled = true;
@@ -38,6 +38,8 @@ export class EmbeddingService {
 
     /**
      * Genera un embedding para un texto (con cache).
+     * @param text 
+     * @returns Vector de embedding
      */
     async embed(text: string): Promise<number[]> {
         try {
@@ -46,7 +48,7 @@ export class EmbeddingService {
 
             // Intentar obtener de cache
             if (this.cacheEnabled) {
-                const cached = await cacheService.get<number[]>(cacheKey);
+                const cached = cacheService.get<number[]>(cacheKey);
                 if (cached) {
                     return cached;
                 }
@@ -54,7 +56,7 @@ export class EmbeddingService {
 
             // Generar embedding
             const result = await this.model.embedContent(text);
-            const embedding = result.embedding.values as number[];
+            const embedding = result.embedding.values;
 
             // Guardar en cache
             if (this.cacheEnabled) {
@@ -62,9 +64,8 @@ export class EmbeddingService {
             }
 
             return embedding;
-        } catch (error: unknown) {
-            const message = error instanceof Error ? error.message : String(error);
-            logger.error(`[EmbeddingService] Error generando embedding: ${message}`);
+        } catch (error: any) {
+            logger.error('[EmbeddingService] Error generando embedding:', { error: error.message });
             throw error;
         }
     }
@@ -84,6 +85,8 @@ export class EmbeddingService {
 
     /**
      * Genera embeddings para múltiples textos (batch).
+     * @param texts 
+     * @returns 
      */
     async embedBatch(texts: string[]): Promise<number[][]> {
         const embeddings: number[][] = [];
@@ -96,9 +99,10 @@ export class EmbeddingService {
 
     /**
      * Indexa todos los pomodoros del currículo.
+     * Crea una tabla de embeddings si no existe.
      */
-    async indexCurriculum(): Promise<IndexStats> {
-        logger.info('🔄 [EmbeddingService] Iniciando indexación del currículo...');
+    async indexCurriculum(): Promise<{ indexed: number; skipped: number }> {
+        logger.info('🔄 [EmbeddingService] Iniciando carga de embeddings de curriculum_rag_v3.json...');
 
         // Crear tabla de embeddings si no existe
         db.exec(`
@@ -115,24 +119,28 @@ export class EmbeddingService {
             CREATE INDEX IF NOT EXISTS idx_pomodoro_embeddings_semana ON pomodoro_embeddings(semana_id);
         `);
 
-        // Obtener todos los esquemas diarios
-        const esquemas = db.query<{ semana_id: number; dia: number; pomodoros: string; titulo_semana: string; concepto: string }>(`
-            SELECT ed.semana_id, ed.dia, ed.pomodoros, s.titulo_semana, ed.concepto
-            FROM esquema_diario ed
-            JOIN semanas s ON ed.semana_id = s.id
-        `, []);
-
         let indexed = 0;
         let skipped = 0;
 
-        for (const esquema of esquemas) {
-            const pomodoros: string[] = JSON.parse(esquema.pomodoros || '[]');
+        try {
+            const fs = require('fs');
+            const path = require('path');
+            const ragDataPath = path.join(process.cwd(), 'data', 'curriculum_rag_v3.json');
 
-            for (let i = 0; i < pomodoros.length; i++) {
+            if (!fs.existsSync(ragDataPath)) {
+                logger.warn(`[EmbeddingService] Archivo de datos RAG no encontrado en: ${ragDataPath}`);
+                return { indexed: 0, skipped: 0 };
+            }
+
+            const ragData = JSON.parse(fs.readFileSync(ragDataPath, 'utf8'));
+
+            db.exec('BEGIN TRANSACTION');
+
+            for (const item of ragData) {
                 // Verificar si ya está indexado
-                const existing = db.get<{ '1': number }>(
+                const existing = db.get(
                     'SELECT 1 FROM pomodoro_embeddings WHERE semana_id = ? AND dia = ? AND pomodoro_index = ?',
-                    [esquema.semana_id, esquema.dia, i]
+                    [item.metadata.semana, item.metadata.dia, item.metadata.pomodoro_index]
                 );
 
                 if (existing) {
@@ -140,57 +148,45 @@ export class EmbeddingService {
                     continue;
                 }
 
-                // Construir texto rico para embedding
-                const textContent = [
-                    esquema.titulo_semana,
-                    `Día ${esquema.dia}: ${esquema.concepto}`,
-                    `Pomodoro ${i + 1}: ${pomodoros[i]}`
-                ].join(' | ');
+                db.run(`
+                    INSERT INTO pomodoro_embeddings (semana_id, dia, pomodoro_index, text_content, embedding)
+                    VALUES (?, ?, ?, ?, ?)
+                `, [
+                    item.metadata.semana,
+                    item.metadata.dia,
+                    item.metadata.pomodoro_index,
+                    item.content,
+                    JSON.stringify(item.embedding)
+                ]);
 
-                try {
-                    const embedding = await this.embed(textContent);
-
-                    db.run(`
-                        INSERT INTO pomodoro_embeddings (semana_id, dia, pomodoro_index, text_content, embedding)
-                        VALUES (?, ?, ?, ?, ?)
-                    `, [
-                        esquema.semana_id,
-                        esquema.dia,
-                        i,
-                        textContent,
-                        JSON.stringify(embedding)
-                    ]);
-
-                    indexed++;
-
-                    // Rate limiting básico
-                    if (indexed % 10 === 0) {
-                        logger.info(`   ✅ Indexados: ${indexed}`);
-                        await this._sleep(1000); // Pausa para evitar rate limits
-                    }
-                } catch (error: unknown) {
-                    const message = error instanceof Error ? error.message : String(error);
-                    logger.error(`   ❌ Error indexando S${esquema.semana_id}/D${esquema.dia}/P${i}: ${message}`);
-                }
+                indexed++;
             }
+
+            db.exec('COMMIT');
+            logger.info(`🏁 [EmbeddingService] Carga completa: ${indexed} nuevos, ${skipped} existentes.`);
+        } catch (error: any) {
+            db.exec('ROLLBACK');
+            logger.error(`❌ [EmbeddingService] Error cargando embeddings pre-calculados:`, error.message);
         }
 
-        logger.info(`🏁 [EmbeddingService] Indexación completa: ${indexed} nuevos, ${skipped} existentes.`);
         return { indexed, skipped };
     }
 
     /**
      * Busca pomodoros similares a una query.
+     * @param query 
+     * @param limit 
+     * @returns 
      */
-    async searchSimilar(query: string, limit: number = 5): Promise<EmbeddingResult[]> {
+    async searchSimilar(query: string, limit: number = 5): Promise<PomodoroSearchResult[]> {
         const queryEmbedding = await this.embed(query);
 
-        // Obtener todos los embeddings (para datasets pequeños)
-        const allEmbeddings = db.query<{ semana_id: number; dia: number; pomodoro_index: number; text_content: string; embedding: string }>('SELECT * FROM pomodoro_embeddings', []);
+        // Obtener todos los embeddings
+        const allEmbeddings = db.query('SELECT * FROM pomodoro_embeddings', []) as any[];
 
         // Calcular similitud coseno
-        const results = allEmbeddings.map(row => {
-            const embedding = JSON.parse(row.embedding) as number[];
+        const results = allEmbeddings.map((row: any) => {
+            const embedding = JSON.parse(row.embedding);
             const similarity = this._cosineSimilarity(queryEmbedding, embedding);
             return { ...row, similarity };
         });
@@ -220,6 +216,7 @@ export class EmbeddingService {
             normB += b[i] * b[i];
         }
 
+        if (normA === 0 || normB === 0) return 0;
         return dotProduct / (Math.sqrt(normA) * Math.sqrt(normB));
     }
 
